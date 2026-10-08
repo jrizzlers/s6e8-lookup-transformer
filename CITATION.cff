@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this work, cite this repository and the original Kaggle notebook."
+type: software
+title: "Lookup-Transformer: Exact-Value Embeddings for Kaggle Playground S6E8"
+authors:
+  - family-names: Omralinov
+    given-names: Tamerlan
+repository-code: "https://github.com/Spydonny/s6e8-lookup-transformer"
+url: "https://www.kaggle.com/code/tamerlanomralinov/s6e8-lookup-transformer-insights-lb-0-97041"
+license: MIT
+keywords:
+  - tabular-deep-learning
+  - transformer
+  - kaggle
+  - feature-engineering
+

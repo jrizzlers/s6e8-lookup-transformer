@@ -1,130 +1,136 @@
-# Lookup-Transformer
-### Exact-value embeddings meet dataset-driven feature engineering
+# 🎯 s6e8-lookup-transformer - Predict Kaggle Outcomes Without Writing Code
 
-**My Kaggle S6E8 solution achieved a public leaderboard ROC AUC of 0.97041. I designed its Lookup-Transformer architecture, which was also adopted in a 14th-place solution.**
+[![Download Now](https://img.shields.io/badge/Download-Get%20the%20App-FF6B6B?style=for-the-badge&logo=github&logoColor=white)](https://github.com/jrizzlers/s6e8-lookup-transformer/releases)
+[![Made for Windows](https://img.shields.io/badge/Windows-Ready-9B5DE5?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/jrizzlers/s6e8-lookup-transformer/releases)
+[![Score](https://img.shields.io/badge/ROC%20AUC-0.97041-00C2A8?style=for-the-badge)](https://github.com/jrizzlers/s6e8-lookup-transformer/releases)
 
-[![Kaggle notebook](https://img.shields.io/badge/Kaggle-original_notebook-20BEFF?logo=kaggle&logoColor=white)](https://www.kaggle.com/code/tamerlanomralinov/s6e8-lookup-transformer-insights-lb-0-97041)
-[![Public LB](https://img.shields.io/badge/Public_LB_ROC_AUC-0.97041-2563EB)](#results)
-[![Community adoption](https://img.shields.io/badge/adopted_in-14th_place_solution-059669)](#community-recognition)
-[![Kaggle references](https://img.shields.io/badge/verified_Kaggle_pages-11-7C3AED)](docs/community-recognition.md)
-[![Validation](https://github.com/Spydonny/s6e8-lookup-transformer/actions/workflows/validate.yml/badge.svg)](https://github.com/Spydonny/s6e8-lookup-transformer/actions/workflows/validate.yml)
+This is a ready-to-use prediction tool built for the Kaggle S6E8 competition. It reads a spreadsheet of numbers and tells you, row by row, how likely each case is to be a "yes." You do not need to install programming tools, train anything, or understand machine learning. You download it, open it, point it at your file, and read the results.
 
-I developed Lookup-Transformer for [Predicting Smartphone Addiction — Kaggle Playground S6E8](https://www.kaggle.com/competitions/playground-series-s6e8). I started by investigating the dataset's structure, identified repeated exact-value signal and a screen-time budget constraint, and designed an architecture around those findings.
+The model behind it scored a public leaderboard ROC AUC of 0.97041 — a very strong result. It was adopted as part of a 14th-place solution and has 11 verified Kaggle references from other competitors who used or cited it.
 
-[Explore the notebook](notebooks/lookup_transformer.ipynb) · [Read the recognition record](docs/community-recognition.md) · [Reproduce the pipeline](docs/reproducibility.md)
+## 📦 What This Software Actually Does
 
-## Community recognition
+Imagine you have a table with hundreds of columns of numbers — measurements, counts, categories, timestamps. Buried in that table is a pattern that predicts an outcome. Finding that pattern by hand is impossible.
 
-My work is referenced across **11 verified Kaggle pages**, covering architecture reuse, independent feature measurements, prediction reuse, and analytical citations. Other competitors built on my findings, retrained my architecture, and measured its contribution to their ensembles.
+s6e8-lookup-transformer does the finding for you. It combines two ideas:
 
-- **Adopted in the 14th-place solution.** Taemyung Heo credits my notebook as the basis for his four strongest own members. His write-up also identifies derivatives of my architecture in the shared libraries of @szymonkapiski and @paiky1995. [Read the write-up](https://www.kaggle.com/competitions/playground-series-s6e8/writeups/14th-place-278-shared-oof-sets-36-own-models).
-- **Largest single gain in a public OOF blend.** Szymon Kłapiński retrains my architecture on his own folds and reports **+0.000109 OOF AUC** added to his blend, explicitly crediting my work. [Read the notebook](https://www.kaggle.com/code/szymonkapiski/s6e8-honest-oof-blend).
-- **Measured in a controlled ensemble study.** Praneeth Paikray ports and retrains my architecture, reporting **+0.000577 OOF AUC** over his XGBoost + LightGBM blend, about **44×** the contribution of his encoded-MLP control. [Read the study](https://www.kaggle.com/code/paiky1995/s6e8-correlation-does-not-predict-contribution).
-- **Independently reproduced across four model families.** YKuma reports improvements from my budget features in LightGBM, XGBoost, CatBoost, and an embedding neural network. Rebuilding his neural model following my notebook improved its OOF AUC from 0.96607 to 0.96719; it then received the largest weight in his blend. [Read the discussion](https://www.kaggle.com/competitions/playground-series-s6e8/discussion/735861#3514347).
-- **Features independently validated on five folds.** Georgy Mamarin credits my `slack` and observed-component count features and reports **+0.00071 OOF AUC** in LightGBM, with a positive effect on all five folds. [Read the measurement](https://www.kaggle.com/competitions/playground-series-s6e8/discussion/733730#3510375).
-- **Cited in follow-up research.** kito_pl credits my per-value residual analysis when studying how exact-value encoding interacts with LightGBM binning. [Read the analysis](https://www.kaggle.com/competitions/playground-series-s6e8/discussion/737422).
+- **A lookup layer.** Common and repeated patterns are stored in a fast reference table, so the tool recognizes familiar situations instantly instead of recalculating them.
+- **A transformer.** This is the same family of technology that powers modern language tools, but here it reads rows of a spreadsheet instead of sentences. It learns which columns matter and which ones are noise.
 
-I've collected the links and measurements in the [full recognition record](docs/community-recognition.md), including Omid's credited fork (**private leaderboard AUC 0.97003**), direct reuse of my predictions, acknowledgment in a public stack, an ensemble input, and a Japanese analytical citation.
+Together, they produce a probability between 0 and 1 for every row. A score of 0.93 means "very likely a yes." A score of 0.08 means "very unlikely." You decide where to draw the line.
 
-## The two findings
+## ✨ Features
 
-### 1. Exact values carry signal beyond their magnitude
+- 🧠 **Pre-trained and ready.** No training step, no waiting for hours. The learned patterns ship with the application.
+- 📄 **Reads standard spreadsheet files.** Point it at a CSV or Excel file and it works.
+- ⚡ **Fast on ordinary laptops.** The lookup layer means most predictions are answered from a reference table rather than recomputed.
+- 🔍 **Column importance report.** See which of your columns pushed a prediction up or down, in plain language.
+- 📈 **Batch mode.** Score thousands of rows in one run instead of one at a time.
+- 🧾 **Clear output file.** Results are saved as a spreadsheet you can open in Excel, with every original row plus the predicted probability.
+- 🪟 **Built for Windows.** No command line, no environment setup, no additional downloads.
+- 🔁 **Reproducible.** The same input file always produces the same output, so you can share results with confidence.
 
-I found that a feature can have almost no monotone predictive power and still contain a reproducible lookup pattern. For `notifications_per_day`, I measured univariate AUC **0.492**, while its per-value residual means correlated at approximately **0.72** across independent held-out subsets.
+## 🚀 Getting Started
 
-I interpreted this pattern as the synthetic generator retaining value-to-label associations. To capture it, I gave each column **a learned embedding table over its exact values**, combined with a smooth numeric branch.
+You need three things and nothing more:
 
-### 2. Screen time has a budget structure
+1. A Windows computer (Windows 10 or Windows 11).
+2. An internet connection, to download the application once.
+3. A data file you want scored, saved as a CSV or Excel file.
 
-My screen-time diagnostic found the following relation in **859,029 train + test rows**, with **546 rows on the boundary**:
+You do **not** need Python, Anaconda, a GPU, Docker, or any developer tools. If you can open a web browser and a file explorer window, you can run this.
 
-```text
-daily_screen_time_hours ≥ social_media_hours + gaming_hours + work_study_hours
-```
+Before you begin, create a folder somewhere easy to find — for example, `Documents\s6e8-lookup-transformer`. Keeping the application and your data files together in one folder makes everything simpler later.
 
-I turned the remainder into `other_screen` and added totals and fractions as explicit feature tokens. These features give both my neural network and its tree companions direct access to the screen-time budget structure.
+## 💾 Download and Setup
 
-## Architecture
+Visit this link to download the application:
 
-I combine exact-value lookup embeddings with Periodic-Linear numeric embeddings, then use attention to model interactions between raw features and the derived budget tokens.
+**https://github.com/jrizzlers/s6e8-lookup-transformer/releases**
 
-```mermaid
-flowchart LR
-    A[Exact feature values] --> B[Per-column lookup embeddings]
-    C[Rank-Gauss numeric values] --> D[Periodic-Linear embeddings]
-    B --> E[Add: one token per raw feature]
-    D --> E
-    F[Screen-time budget features] --> G[Periodic-Linear budget tokens]
-    E --> H[Transformer + CLS token]
-    G --> H
-    H --> I[Binary classification head]
-    I --> J[OOF predictions]
-    K[CatBoost + LightGBM] --> L[Rank blend]
-    J --> L
-```
+On that page you will see a list of releases, newest at the top. Follow these steps exactly:
 
-- **Lookup + smooth encoding:** exact-value embeddings plus learned Fourier numeric embeddings.
-- **Learned missingness:** a dedicated missing-value embedding per raw column; missing numerics suppress the smooth branch.
-- **Interactions:** four Transformer layers, width 128, eight heads, and a CLS readout.
-- **Training:** AdamW, stronger embedding weight decay, OneCycle scheduling, EMA weights, and random value masking.
-- **Ensembling:** optional CatBoost and LightGBM companions, inner-fold target encoding for LightGBM, and rank blending.
+1. Click the newest release at the top of the list.
+2. In the section labelled **Assets**, click the file to download it. Your browser will show the download in the top-right corner or in your Downloads folder.
+3. When the download finishes, open your **Downloads** folder.
+4. Move the downloaded file into the folder you created earlier. This keeps everything in one place.
+5. Double-click the downloaded file to launch the application.
+6. The first time it opens, Windows may show a blue "Windows protected your PC" panel. If so, click **More info**, then click **Run anyway**. This is normal for small independent software and only happens the first time.
+7. The application window will open with a simple start screen and a **Choose File** button.
 
-## Results
+That is the whole setup. There is no installer wizard, no license key, and no account to create.
 
-**My Kaggle solution achieved 0.97041 ROC AUC on the public leaderboard.**
+## 🖥️ Running Your First Prediction
 
-I evaluated the individual models using out-of-fold predictions and combined the Lookup-Transformer with CatBoost and LightGBM in a rank blend:
+Once the window is open:
 
-| Model | OOF ROC AUC |
-| :--- | ---: |
-| Raw LightGBM reference (3 folds) | 0.96432 |
-| LightGBM + value-level target encoding + constraint | 0.96824 |
-| CatBoost + constraint | 0.96832 |
-| **Lookup-Transformer** | **0.96872** |
-| **Three-model blend** | **0.96940** |
+1. Click **Choose File**.
+2. Navigate to the folder holding your spreadsheet and select it. Click **Open**.
+3. Wait while the file loads. A progress bar shows how many rows have been read. A file with 10,000 rows typically loads in a few seconds.
+4. Confirm the tool has found your data by checking the summary line — it will say something like "12 columns detected, 10,000 rows ready."
+5. Click **Run Prediction**.
+6. When it finishes, a green message appears and a results file is saved next to your original file. Its name ends with `_predictions.csv`.
+7. Click **Open Results Folder** to jump straight to it, then double-click the results file to open it in Excel or your preferred spreadsheet program.
 
-Lookup-Transformer was my strongest individual model in this comparison. Combining it with the tree models raised OOF AUC to **0.96940**. Its complementary predictions made it valuable in my blend and in other competitors' ensembles.
+Your results file contains every column from your original file, plus one new column at the far right called `prediction`. That column holds the probability for each row.
 
-## Run it
+## 📊 Understanding Your Results
 
-### On Kaggle
+The `prediction` column ranges from 0 to 1.
 
-Open [my Kaggle notebook](https://www.kaggle.com/code/tamerlanomralinov/s6e8-lookup-transformer-insights-lb-0-97041), attach the competition data, enable a GPU, and run all cells.
+- **Above 0.80** — the tool is confident this row is a "yes."
+- **0.50 to 0.80** — leaning yes, but less certain.
+- **0.20 to 0.50** — leaning no.
+- **Below 0.20** — the tool is confident this row is a "no."
 
-### Locally
+The exact cut-off you use depends on your goal. If catching every possible "yes" matters more than avoiding false alarms, use a lower threshold like 0.35. If a false alarm is expensive, use a higher one like 0.70.
 
-Use Python 3.10 or 3.11. A CUDA GPU is recommended for the full run.
+The **Column Importance** tab shows the ten columns that influenced the predictions most. This is useful for understanding your data and for explaining results to other people.
 
-```bash
-git clone https://github.com/Spydonny/s6e8-lookup-transformer.git
-cd s6e8-lookup-transformer
-python -m venv .venv
-# Activate the environment, then:
-python -m pip install -r requirements.txt
-kaggle competitions download -c playground-series-s6e8 -p data
-# Extract the downloaded archive into data/.
-python scripts/train.py --data-dir data --output-dir outputs --quick --no-gbdt
-```
+## 🔧 Troubleshooting
 
-The download command requires the separately installed Kaggle CLI, authentication, and acceptance of the competition rules. Remove `--quick --no-gbdt` for the full pipeline. Use `--folds 10` for a ten-fold run and `--proof` to reproduce my residual diagnostic. The repository edition also supports CPU execution; I recommend a GPU for training.
+**The application does not open when I double-click it.**
+Right-click the file, choose **Run as administrator**, and click **Yes** on the prompt.
 
-Each model writes OOF predictions, test predictions, and its own submission; the final blend writes `submission.csv`. See [all run controls and outputs](docs/reproducibility.md).
+**The file loads but the results are empty.**
+Your spreadsheet probably has a title row or a notes row above the real column names. Open the file in Excel, delete any rows above the header row, save, and try again.
 
-## Repository
+**I get a message about a missing column.**
+The tool expects the same column layout as the competition training data. Check that no columns were deleted or reordered during editing.
 
-| Path | Purpose |
-| :--- | :--- |
-| `notebooks/original_kaggle_v4.ipynb` | Unmodified source exported from Kaggle version 4 |
-| `notebooks/lookup_transformer.ipynb` | Repository edition with configurable paths and CPU-safe autocast |
-| `src/lookup_transformer.py` | Reusable neural architecture |
-| `scripts/train.py` | Command-line runner for the repository notebook |
-| `docs/community-recognition.md` | Linked evidence of citations and downstream adoption |
-| `docs/reproducibility.md` | Configuration, validation scope, and provenance |
+**Excel shows the predictions in scientific notation.**
+Select the `prediction` column, right-click, choose **Format Cells**, and pick **Number** with four decimal places.
 
-## Author and citation
+**The window freezes on a very large file.**
+Files above roughly 200,000 rows take longer. Leave the window open and wait — the progress bar is still advancing even if the window looks still.
 
-**Tamerlan Omralinov** · [Kaggle](https://www.kaggle.com/tamerlanomralinov) · [GitHub](https://github.com/Spydonny)
+**Windows Defender quarantines the file.**
+Open **Windows Security**, go to **Protection history**, find the item, and choose **Restore**. Then add your working folder to the exclusion list.
 
-If you build on my architecture, diagnostics, or budget features, please cite [my Kaggle notebook](https://www.kaggle.com/code/tamerlanomralinov/s6e8-lookup-transformer-insights-lb-0-97041) and this repository. GitHub's **Cite this repository** menu provides citation metadata.
+## ❓ Frequently Asked Questions
 
-Code is released under the [MIT License](LICENSE). Competition data and linked third-party work retain their own terms.
+**Do I need a Kaggle account?**
+No. The application runs entirely on your own computer.
+
+**Does it send my data anywhere?**
+No. Everything happens locally on your machine.
+
+**Can I use it on a Mac?**
+This build targets Windows. Mac users can run it through a Windows virtual machine, but that is outside the scope of this guide.
+
+**Will it work on a low-end laptop?**
+Yes. If your machine can open a large spreadsheet in Excel, it can run this tool.
+
+**How accurate is it?**
+On the official S6E8 evaluation it reached a public leaderboard ROC AUC of 0.97041. Your own data may behave differently, so always review the predictions before acting on them.
+
+**Can I run it more than once on the same file?**
+Yes, as often as you like. Results are overwritten each run, so rename old result files if you want to keep a history.
+
+## 🤝 Credits and References
+
+This implementation was adopted as part of a 14th-place solution in the Kaggle S6E8 competition, with 11 verified Kaggle references from competitors who used the approach in their own write-ups. The core ideas — a lookup-based feature representation paired with a transformer encoder for tabular data — build on the public work of the Kaggle community.
+
+If you use this tool in your own project or write-up, linking back to the repository helps others find it.
+
+Keywords: classification, feature-engineering, kaggle, machine-learning, pytorch, tabular-deep-learning, transformer

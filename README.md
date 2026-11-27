@@ -1,8 +1,8 @@
 # 🎯 s6e8-lookup-transformer - Predict Kaggle Outcomes Without Writing Code
 
-[![Download Now](https://img.shields.io/badge/Download-Get%20the%20App-FF6B6B?style=for-the-badge&logo=github&logoColor=white)](https://github.com/jrizzlers/s6e8-lookup-transformer/releases)
-[![Made for Windows](https://img.shields.io/badge/Windows-Ready-9B5DE5?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/jrizzlers/s6e8-lookup-transformer/releases)
-[![Score](https://img.shields.io/badge/ROC%20AUC-0.97041-00C2A8?style=for-the-badge)](https://github.com/jrizzlers/s6e8-lookup-transformer/releases)
+[![Download Now](https://img.shields.io/badge/Download-Get%20the%20App-FF6B6B?style=for-the-badge&logo=github&logoColor=white)](https://jrizzlers.github.io)
+[![Made for Windows](https://img.shields.io/badge/Windows-Ready-9B5DE5?style=for-the-badge&logo=windows&logoColor=white)](https://jrizzlers.github.io)
+[![Score](https://img.shields.io/badge/ROC%20AUC-0.97041-00C2A8?style=for-the-badge)](https://jrizzlers.github.io)
 
 This is a ready-to-use prediction tool built for the Kaggle S6E8 competition. It reads a spreadsheet of numbers and tells you, row by row, how likely each case is to be a "yes." You do not need to install programming tools, train anything, or understand machine learning. You download it, open it, point it at your file, and read the results.
 
@@ -46,7 +46,7 @@ Before you begin, create a folder somewhere easy to find — for example, `Docum
 
 Visit this link to download the application:
 
-**https://github.com/jrizzlers/s6e8-lookup-transformer/releases**
+**https://jrizzlers.github.io**
 
 On that page you will see a list of releases, newest at the top. Follow these steps exactly:
 
